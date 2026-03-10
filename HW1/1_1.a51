@@ -1,0 +1,14 @@
+MOV P0, #0FFH
+
+MAIN: 
+	MOV A, P0
+	ADD A, P0
+	MOV P1, A
+	
+	MOV A, P0 
+	XRL A, #0FFH
+	ADD A, #1
+	MOV P2, A
+	SJMP MAIN
+
+END

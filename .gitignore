@@ -1,0 +1,5 @@
+*.OBJ
+*.LST
+*.o
+*.out
+.DS_Store

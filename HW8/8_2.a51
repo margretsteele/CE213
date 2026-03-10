@@ -1,0 +1,32 @@
+ORG 000H
+MAIN:
+	MOV SCON, #50H
+	MOV TMOD, #20H
+	MOV TH1, #-3
+	SETB TR1
+
+	MOV R5, #2
+	MOV R0, 60H
+
+	MOV TH1, #-3
+
+	INPUT:
+		JNB RI, $
+		CLR RI
+		MOV A, SBUF
+		MOV @R0, A
+		INC R0
+		DJNZ R5, INPUT
+	
+	MOV R5, #2
+
+	OUTPUT:
+		MOV A, @R0
+		MOV SBUF, A
+		JNB TI, $
+		CLR TI
+		
+		DEC R0
+		DJNZ R5, OUTPUT
+
+END
